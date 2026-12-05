@@ -9,12 +9,31 @@
 ## 2. Class diagram
 
 ### Part A: Sales
-
+```mermaid
+classDiagram
+    Masters --> Taxpayer
+    Masters --> Customer
+    Masters --> Item
+    SalesBook --> Masters
+    SalesBook --> Document
+    Document --> Customer
+    Document --> Tax
+    Line --> Item
+    SalesBook ..> Line : calculates from
+```
 ### Part B: Purchases
 
 ### Part C: Credit and payment
 
 ## 3. State diagram (Invoice)
+```mermaid
+stateDiagram-v2
+    [*] --> PENDING_IRN : IRN required
+    [*] --> VALID : IRN not required
+    PENDING_IRN --> VALID : IRN within 24 hours
+    PENDING_IRN --> INVALID_IRN : after 24 hours
+    VALID --> CANCELLED : within 24 hours
+```
 
 ## 4. Business rules
 
