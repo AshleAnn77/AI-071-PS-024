@@ -4,7 +4,16 @@
 
 | Term | Meaning |
 |---|---|
-| | |
+| GSTIN | 15-character GST registration number; starts with the state code |
+| HSN | Code that classifies goods (services use SAC codes) |
+| Place of supply | The state that decides which tax applies |
+| CGST | Central tax on a sale within a state |
+| SGST | State tax on a sale within a state |
+| IGST | Tax on a sale between states |
+| Cess | Extra tax on certain items, on top of GST |
+| IRN | Invoice Reference Number issued for an e-invoice |
+| Credit note | Document that reduces the value of an earlier invoice |
+| Debit note | Document that increases the value of an earlier invoice |
 
 ## 2. Class diagram
 
