@@ -1,0 +1,9 @@
+code,hsn,rate,cess_rate,is_service
+LAPTOP,8471,18,0,false
+PHONE,8517,12,0,false
+RICE,1006,0,0,false
+TEXTILE,5208,5,0,false
+DRINK,2202,28,12,false
+CONSULT,9983,18,0,true
+LEGAL,9982,18,0,true
+GTA,9965,5,0,true

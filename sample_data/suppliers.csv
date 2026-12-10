@@ -1,0 +1,13 @@
+code,state,gstin,name
+S01,KA,29AABCS1111A1Z5,Alpha Electronics KA
+S02,KA,29AABCS2222B1Z3,Beta Traders KA
+S03,TN,33AABCS3333C1Z1,Gamma Components TN
+S04,MH,27AABCS4444D1Z9,Delta Motors MH
+S05,KA,29AABCS5555E1Z7,Epsilon Catering KA
+S06,KA,29AABCS6666F1Z5,Zeta Club KA
+S07,KA,29AABCS7777G1Z3,Eta Packaging KA
+S08,TN,33AABCS8888H1Z1,Theta Distributors TN
+S09,KA,,Unreg Legal Associates
+S10,TN,,Unreg Southern GTA
+S11,KA,,Unreg Local Stationery
+S12,DL,07AABCS9999K1Z8,Iota Tech DL

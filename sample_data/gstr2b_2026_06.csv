@@ -1,0 +1,2 @@
+supplier_gstin,invoice_no,invoice_date,taxable,igst,cgst,sgst,cess,period
+07AABCS9999K1Z8,DL-01,2026-06-05,30000,5400,0,0,0,2026-06

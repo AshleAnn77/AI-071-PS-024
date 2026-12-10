@@ -205,12 +205,11 @@ RCM purchases become ELIGIBLE without 2B matching.
 
 | Module | Contents | Owner |
 |---|---|---|
-| sales | Masters, tax, numbering, IRN, notes, outward register | Ashle Ann Joseph (A) |
-| purchases | Suppliers, purchase register, RCM, matching, held lines, reconciliation report | Athul Paul Benny (B) |
-| fileio | Command and data file reading | Athul Paul Benny (B) |
-| itc | Eligibility totals and reversals | Aron Mathew (C) |
-| liability | Set-off, interest, late fee, liability summary | Aron Mathew (C) |
-| domain, pipeline, main | Shared data classes and processing order | All |
+| `gst/sales/` | Masters, tax, numbering, IRN, notes, outward register, e-way bill | Ashle Ann Joseph (A) |
+| `gst/purchases/` | Suppliers, purchase register, RCM, matching, held lines, reconciliation report | Athul Paul Benny (B) |
+| `gst/fileio/` | Command and CSV/JSON data file reading | Athul Paul Benny (B) |
+| `gst/itc/` | Eligibility totals, reversals, set-off, interest, late fee, liability & variance summaries | Aron Mathew (C) |
+| `gst/domain/`, `gst/pipeline.py`, `gst/main.py` | Shared data classes, CLI, and BR-12 processing pipeline | All |
 
 ## 7. Assumptions and open questions
 

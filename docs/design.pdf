@@ -1,0 +1,311 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Length 3704 >>
+stream
+BT /F2 16 Tf 48 795.0 Td (Design Document: AI-071-PS-024) Tj ET
+BT /F1 9.8 Tf 48 763.0 Td (GST Invoicing, E-Invoice Validation and GSTR-2B Input Tax Credit Reconciliation) Tj ET
+BT /F1 9.8 Tf 48 741.5 Td (Language: Python 3.10+. Interface: command-file driven, no UI.) Tj ET
+BT /F2 12.5 Tf 48 716.0 Td (1. Glossary) Tj ET
+BT /F3 8.5 Tf 48 688.0 Td (Term | Meaning) Tj ET
+BT /F3 8.5 Tf 48 676.0 Td (------------------------------------------------------------------------------------------) Tj ET
+BT /F3 8.5 Tf 48 664.0 Td (GSTIN | 15-character GST registration number; starts with the state code) Tj ET
+BT /F3 8.5 Tf 48 652.0 Td (HSN | Code that classifies goods \(services use SAC codes\)) Tj ET
+BT /F3 8.5 Tf 48 640.0 Td (Place of supply | The state that decides which tax applies) Tj ET
+BT /F3 8.5 Tf 48 628.0 Td (CGST, SGST | Central and state tax on a supply within a state) Tj ET
+BT /F3 8.5 Tf 48 616.0 Td (IGST | Tax on a supply between states) Tj ET
+BT /F3 8.5 Tf 48 604.0 Td (Cess | Extra tax on certain items) Tj ET
+BT /F3 8.5 Tf 48 592.0 Td (B2B, B2C | Sale to a registered business; sale to an unregistered person) Tj ET
+BT /F3 8.5 Tf 48 580.0 Td (IRN | Invoice Reference Number for an e-invoice \(simulated\)) Tj ET
+BT /F3 8.5 Tf 48 568.0 Td (Credit note, debit note | Document that reduces or increases an earlier invoice) Tj ET
+BT /F3 8.5 Tf 48 556.0 Td (Outward register | List of sales documents for a period) Tj ET
+BT /F3 8.5 Tf 48 544.0 Td (Purchase register | List of purchases recorded in our books) Tj ET
+BT /F3 8.5 Tf 48 532.0 Td (GSTR-2B | Government statement of purchases reported by suppliers) Tj ET
+BT /F3 8.5 Tf 48 520.0 Td (ITC | Input tax credit: tax paid on purchases, used against tax on sales) Tj ET
+BT /F3 8.5 Tf 48 508.0 Td (RCM | Reverse charge: the buyer pays the tax instead of the supplier) Tj ET
+BT /F3 8.5 Tf 48 496.0 Td (Reversal, re-availment | Giving back claimed credit; claiming it again later) Tj ET
+BT /F3 8.5 Tf 48 484.0 Td (Set-off | Using credit to pay tax liability) Tj ET
+BT /F3 8.5 Tf 48 472.0 Td (Return period | One month) Tj ET
+BT /F3 8.5 Tf 48 460.0 Td (Financial year | 1 April to 31 March) Tj ET
+BT /F2 12.5 Tf 48 436.0 Td (2. Processing flow) Tj ET
+BT /F2 10.5 Tf 48 408.0 Td ([mermaid]) Tj ET
+BT /F3 8.5 Tf 48 392.0 Td (flowchart TD) Tj ET
+BT /F3 8.5 Tf 48 380.0 Td (    A[Command file and 2B files] --> B[Invoice validity: IRN and numbering]) Tj ET
+BT /F3 8.5 Tf 48 368.0 Td (    B --> C[Tax computation]) Tj ET
+BT /F3 8.5 Tf 48 356.0 Td (    C --> D[GSTR-2B matching]) Tj ET
+BT /F3 8.5 Tf 48 344.0 Td (    D --> E[Blocked credit list]) Tj ET
+BT /F3 8.5 Tf 48 332.0 Td (    E --> F[180-day reversal]) Tj ET
+BT /F3 8.5 Tf 48 320.0 Td (    F --> G[Proportionate reversal]) Tj ET
+BT /F3 8.5 Tf 48 308.0 Td (    G --> H[Set-off and cash payable]) Tj ET
+BT /F3 8.5 Tf 48 296.0 Td (    H --> I[Reports]) Tj ET
+BT /F1 9.8 Tf 48 276.0 Td (Interest and late fee for late payment are calculated after set-off.) Tj ET
+BT /F2 12.5 Tf 48 250.5 Td (3. Class diagram) Tj ET
+BT /F2 10.5 Tf 48 222.5 Td (Sales) Tj ET
+BT /F2 10.5 Tf 48 198.5 Td ([mermaid]) Tj ET
+BT /F3 8.5 Tf 48 182.5 Td (classDiagram) Tj ET
+BT /F3 8.5 Tf 48 170.5 Td (    class Taxpayer {) Tj ET
+BT /F3 8.5 Tf 48 158.5 Td (        gstin) Tj ET
+BT /F3 8.5 Tf 48 146.5 Td (        state) Tj ET
+BT /F3 8.5 Tf 48 134.5 Td (        turnover) Tj ET
+BT /F3 8.5 Tf 48 122.5 Td (    }) Tj ET
+BT /F3 8.5 Tf 48 110.5 Td (    class Customer {) Tj ET
+BT /F3 8.5 Tf 48 98.5 Td (        code) Tj ET
+BT /F3 8.5 Tf 48 86.5 Td (        gstin) Tj ET
+BT /F3 8.5 Tf 48 74.5 Td (        state) Tj ET
+BT /F3 8.5 Tf 48 62.5 Td (    }) Tj ET
+BT /F1 8 Tf 48 26 Td (AI-071-PS-024 Design Document - Page 1 of 5) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 14 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 3162 >>
+stream
+BT /F3 8.5 Tf 48 795.0 Td (    class Item {) Tj ET
+BT /F3 8.5 Tf 48 783.0 Td (        code) Tj ET
+BT /F3 8.5 Tf 48 771.0 Td (        hsn) Tj ET
+BT /F3 8.5 Tf 48 759.0 Td (        rate) Tj ET
+BT /F3 8.5 Tf 48 747.0 Td (        cess_rate) Tj ET
+BT /F3 8.5 Tf 48 735.0 Td (        is_service) Tj ET
+BT /F3 8.5 Tf 48 723.0 Td (    }) Tj ET
+BT /F3 8.5 Tf 48 711.0 Td (    class Line {) Tj ET
+BT /F3 8.5 Tf 48 699.0 Td (        qty) Tj ET
+BT /F3 8.5 Tf 48 687.0 Td (        price) Tj ET
+BT /F3 8.5 Tf 48 675.0 Td (    }) Tj ET
+BT /F3 8.5 Tf 48 663.0 Td (    class Tax {) Tj ET
+BT /F3 8.5 Tf 48 651.0 Td (        igst) Tj ET
+BT /F3 8.5 Tf 48 639.0 Td (        cgst) Tj ET
+BT /F3 8.5 Tf 48 627.0 Td (        sgst) Tj ET
+BT /F3 8.5 Tf 48 615.0 Td (        cess) Tj ET
+BT /F3 8.5 Tf 48 603.0 Td (    }) Tj ET
+BT /F3 8.5 Tf 48 591.0 Td (    class Document {) Tj ET
+BT /F3 8.5 Tf 48 579.0 Td (        kind) Tj ET
+BT /F3 8.5 Tf 48 567.0 Td (        number) Tj ET
+BT /F3 8.5 Tf 48 555.0 Td (        issued_at) Tj ET
+BT /F3 8.5 Tf 48 543.0 Td (        place_of_supply) Tj ET
+BT /F3 8.5 Tf 48 531.0 Td (        taxable) Tj ET
+BT /F3 8.5 Tf 48 519.0 Td (        status) Tj ET
+BT /F3 8.5 Tf 48 507.0 Td (        irn) Tj ET
+BT /F3 8.5 Tf 48 495.0 Td (        irn_at) Tj ET
+BT /F3 8.5 Tf 48 483.0 Td (        original) Tj ET
+BT /F3 8.5 Tf 48 471.0 Td (    }) Tj ET
+BT /F3 8.5 Tf 48 459.0 Td (    class SalesBook {) Tj ET
+BT /F3 8.5 Tf 48 447.0 Td (        invoice\(\)) Tj ET
+BT /F3 8.5 Tf 48 435.0 Td (        credit_note\(\)) Tj ET
+BT /F3 8.5 Tf 48 423.0 Td (        debit_note\(\)) Tj ET
+BT /F3 8.5 Tf 48 411.0 Td (        cancel\(\)) Tj ET
+BT /F3 8.5 Tf 48 399.0 Td (        outward_register\(\)) Tj ET
+BT /F3 8.5 Tf 48 387.0 Td (        totals\(\)) Tj ET
+BT /F3 8.5 Tf 48 375.0 Td (    }) Tj ET
+BT /F3 8.5 Tf 48 363.0 Td (    Masters --> Taxpayer) Tj ET
+BT /F3 8.5 Tf 48 351.0 Td (    Masters --> Customer) Tj ET
+BT /F3 8.5 Tf 48 339.0 Td (    Masters --> Item) Tj ET
+BT /F3 8.5 Tf 48 327.0 Td (    SalesBook --> Masters) Tj ET
+BT /F3 8.5 Tf 48 315.0 Td (    SalesBook --> Document) Tj ET
+BT /F3 8.5 Tf 48 303.0 Td (    Document --> Customer) Tj ET
+BT /F3 8.5 Tf 48 291.0 Td (    Document --> Tax) Tj ET
+BT /F3 8.5 Tf 48 279.0 Td (    Line --> Item) Tj ET
+BT /F3 8.5 Tf 48 267.0 Td (    SalesBook ..> Line : calculates from) Tj ET
+BT /F2 10.5 Tf 48 247.0 Td (Purchases, credit and payment \(planned\)) Tj ET
+BT /F2 10.5 Tf 48 223.0 Td ([mermaid]) Tj ET
+BT /F3 8.5 Tf 48 207.0 Td (classDiagram) Tj ET
+BT /F3 8.5 Tf 48 195.0 Td (    class Supplier {) Tj ET
+BT /F3 8.5 Tf 48 183.0 Td (        code) Tj ET
+BT /F3 8.5 Tf 48 171.0 Td (        gstin) Tj ET
+BT /F3 8.5 Tf 48 159.0 Td (        state) Tj ET
+BT /F3 8.5 Tf 48 147.0 Td (    }) Tj ET
+BT /F3 8.5 Tf 48 135.0 Td (    class PurchaseInvoice {) Tj ET
+BT /F3 8.5 Tf 48 123.0 Td (        number) Tj ET
+BT /F3 8.5 Tf 48 111.0 Td (        invoice_date) Tj ET
+BT /F3 8.5 Tf 48 99.0 Td (        taxable) Tj ET
+BT /F3 8.5 Tf 48 87.0 Td (        category) Tj ET
+BT /F3 8.5 Tf 48 75.0 Td (        common_input) Tj ET
+BT /F3 8.5 Tf 48 63.0 Td (        paid_on) Tj ET
+BT /F1 8 Tf 48 26 Td (AI-071-PS-024 Design Document - Page 2 of 5) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 14 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 3243 >>
+stream
+BT /F3 8.5 Tf 48 795.0 Td (    }) Tj ET
+BT /F3 8.5 Tf 48 783.0 Td (    class Gstr2bLine {) Tj ET
+BT /F3 8.5 Tf 48 771.0 Td (        supplier_gstin) Tj ET
+BT /F3 8.5 Tf 48 759.0 Td (        number) Tj ET
+BT /F3 8.5 Tf 48 747.0 Td (        invoice_date) Tj ET
+BT /F3 8.5 Tf 48 735.0 Td (        period) Tj ET
+BT /F3 8.5 Tf 48 723.0 Td (    }) Tj ET
+BT /F3 8.5 Tf 48 711.0 Td (    class MatchResult {) Tj ET
+BT /F3 8.5 Tf 48 699.0 Td (        status) Tj ET
+BT /F3 8.5 Tf 48 687.0 Td (        differences) Tj ET
+BT /F3 8.5 Tf 48 675.0 Td (    }) Tj ET
+BT /F3 8.5 Tf 48 663.0 Td (    class ItcEntry {) Tj ET
+BT /F3 8.5 Tf 48 651.0 Td (        decision) Tj ET
+BT /F3 8.5 Tf 48 639.0 Td (        claim_period) Tj ET
+BT /F3 8.5 Tf 48 627.0 Td (        periods_held) Tj ET
+BT /F3 8.5 Tf 48 615.0 Td (        reversed_on) Tj ET
+BT /F3 8.5 Tf 48 603.0 Td (    }) Tj ET
+BT /F3 8.5 Tf 48 591.0 Td (    class PeriodSummary {) Tj ET
+BT /F3 8.5 Tf 48 579.0 Td (        liability) Tj ET
+BT /F3 8.5 Tf 48 567.0 Td (        credit) Tj ET
+BT /F3 8.5 Tf 48 555.0 Td (        cash_payable) Tj ET
+BT /F3 8.5 Tf 48 543.0 Td (        carried_forward) Tj ET
+BT /F3 8.5 Tf 48 531.0 Td (        interest) Tj ET
+BT /F3 8.5 Tf 48 519.0 Td (        late_fee) Tj ET
+BT /F3 8.5 Tf 48 507.0 Td (    }) Tj ET
+BT /F3 8.5 Tf 48 495.0 Td (    PurchaseInvoice --> Supplier) Tj ET
+BT /F3 8.5 Tf 48 483.0 Td (    PurchaseInvoice --> Tax) Tj ET
+BT /F3 8.5 Tf 48 471.0 Td (    Gstr2bLine --> Tax) Tj ET
+BT /F3 8.5 Tf 48 459.0 Td (    MatchResult --> PurchaseInvoice) Tj ET
+BT /F3 8.5 Tf 48 447.0 Td (    MatchResult --> Gstr2bLine) Tj ET
+BT /F3 8.5 Tf 48 435.0 Td (    ItcEntry --> MatchResult) Tj ET
+BT /F3 8.5 Tf 48 423.0 Td (    PeriodSummary --> ItcEntry) Tj ET
+BT /F2 12.5 Tf 48 399.0 Td (4. State diagrams) Tj ET
+BT /F2 10.5 Tf 48 371.0 Td (Sales invoice \(main entity\)) Tj ET
+BT /F2 10.5 Tf 48 347.0 Td ([mermaid]) Tj ET
+BT /F3 8.5 Tf 48 331.0 Td (stateDiagram-v2) Tj ET
+BT /F3 8.5 Tf 48 319.0 Td (    [*] --> PENDING_IRN : IRN required) Tj ET
+BT /F3 8.5 Tf 48 307.0 Td (    [*] --> VALID : IRN not required) Tj ET
+BT /F3 8.5 Tf 48 295.0 Td (    PENDING_IRN --> VALID : IRN within 24 hours) Tj ET
+BT /F3 8.5 Tf 48 283.0 Td (    PENDING_IRN --> INVALID_IRN : after 24 hours) Tj ET
+BT /F3 8.5 Tf 48 271.0 Td (    VALID --> CANCELLED : within 24 hours) Tj ET
+BT /F2 10.5 Tf 48 251.0 Td (Input tax credit on a purchase) Tj ET
+BT /F2 10.5 Tf 48 227.0 Td ([mermaid]) Tj ET
+BT /F3 8.5 Tf 48 211.0 Td (stateDiagram-v2) Tj ET
+BT /F3 8.5 Tf 48 199.0 Td (    [*] --> ELIGIBLE : matched or amount mismatch) Tj ET
+BT /F3 8.5 Tf 48 187.0 Td (    [*] --> HELD : missing in 2B) Tj ET
+BT /F3 8.5 Tf 48 175.0 Td (    [*] --> INELIGIBLE : blocked category) Tj ET
+BT /F3 8.5 Tf 48 163.0 Td (    HELD --> ELIGIBLE : appears in a later 2B) Tj ET
+BT /F3 8.5 Tf 48 151.0 Td (    HELD --> PENDING_REPORT : still missing after 2 periods) Tj ET
+BT /F3 8.5 Tf 48 139.0 Td (    ELIGIBLE --> REVERSED : unpaid after 180 days) Tj ET
+BT /F3 8.5 Tf 48 127.0 Td (    REVERSED --> ELIGIBLE : paid) Tj ET
+BT /F1 9.8 Tf 48 107.0 Td (RCM purchases become ELIGIBLE without 2B matching.) Tj ET
+BT /F2 12.5 Tf 48 81.5 Td (5. Business rules) Tj ET
+BT /F1 8 Tf 48 26 Td (AI-071-PS-024 Design Document - Page 3 of 5) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 14 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 5834 >>
+stream
+BT /F3 8.5 Tf 48 795.0 Td (ID | Rule | Owner) Tj ET
+BT /F3 8.5 Tf 48 783.0 Td (------------------------------------------------------------------------------------------) Tj ET
+BT /F3 8.5 Tf 48 771.0 Td (BR-01 | If supplier state equals place of supply, charge CGST and SGST at half the rate) Tj ET
+BT /F3 8.5 Tf 48 759.0 Td (  each; otherwise IGST. Goods use the delivery or customer state; services without an address) Tj ET
+BT /F3 8.5 Tf 48 747.0 Td (  use the supplier's state. | A) Tj ET
+BT /F3 8.5 Tf 48 735.0 Td (BR-02 | Apply the item rate \(0, 5, 12, 18, 28%\) and any cess per line; round each tax head) Tj ET
+BT /F3 8.5 Tf 48 723.0 Td (  to the rupee once per document. | A) Tj ET
+BT /F3 8.5 Tf 48 711.0 Td (BR-03 | B2B invoices need an IRN within 24 hours if turnover exceeds Rs 5 crore; otherwise) Tj ET
+BT /F3 8.5 Tf 48 699.0 Td (  they become INVALID_IRN, are left out of the register and must be raised again with a new) Tj ET
+BT /F3 8.5 Tf 48 687.0 Td (  number. | A) Tj ET
+BT /F3 8.5 Tf 48 675.0 Td (BR-04 | Numbers run in sequence per financial year with no gaps. Cancellation is allowed) Tj ET
+BT /F3 8.5 Tf 48 663.0 Td (  within 24 hours of the IRN, and the number is kept. | A) Tj ET
+BT /F3 8.5 Tf 48 651.0 Td (BR-05 | A credit note must refer to an invoice, total credit notes cannot exceed its taxable) Tj ET
+BT /F3 8.5 Tf 48 639.0 Td (  value, and the last date is 30 November of the next financial year. | A) Tj ET
+BT /F3 8.5 Tf 48 627.0 Td (BR-06 | Listed services \(such as legal and goods transport\) from unregistered suppliers) Tj ET
+BT /F3 8.5 Tf 48 615.0 Td (  attract RCM. The tax is paid in cash and may be claimed as ITC in the same period. | B) Tj ET
+BT /F3 8.5 Tf 48 603.0 Td (BR-07 | Match on supplier GSTIN, invoice number \(ignoring case and leading zeros\) and date,) Tj ET
+BT /F3 8.5 Tf 48 591.0 Td (  with Rs 1 tolerance per tax head. Status is MATCHED, MISMATCH_AMOUNT, MISSING_IN_2B or) Tj ET
+BT /F3 8.5 Tf 48 579.0 Td (  MISSING_IN_BOOKS. | B) Tj ET
+BT /F3 8.5 Tf 48 567.0 Td (BR-08 | Claim MATCHED lines, and MISMATCH_AMOUNT lines at the lower amount. Hold) Tj ET
+BT /F3 8.5 Tf 48 555.0 Td (  MISSING_IN_2B for up to 2 more periods, then report as pending. Blocked categories \(motor) Tj ET
+BT /F3 8.5 Tf 48 543.0 Td (  vehicles, food, club membership\) are INELIGIBLE. | B) Tj ET
+BT /F3 8.5 Tf 48 531.0 Td (BR-09 | Reverse ITC if the supplier is unpaid after 180 days, with 18% interest from the) Tj ET
+BT /F3 8.5 Tf 48 519.0 Td (  claim date; claim again when paid. Reverse the exempt share of common inputs \(exempt) Tj ET
+BT /F3 8.5 Tf 48 507.0 Td (  turnover / total turnover\). | C) Tj ET
+BT /F3 8.5 Tf 48 495.0 Td (BR-10 | Use IGST credit against IGST, then CGST, then SGST; CGST credit against CGST then) Tj ET
+BT /F3 8.5 Tf 48 483.0 Td (  IGST; SGST credit against SGST then IGST. CGST and SGST never set off each other. The rest) Tj ET
+BT /F3 8.5 Tf 48 471.0 Td (  is paid in cash. | C) Tj ET
+BT /F3 8.5 Tf 48 459.0 Td (BR-11 | Tax is due on the 20th of the next month. Late payment attracts 18% a year, daily,) Tj ET
+BT /F3 8.5 Tf 48 447.0 Td (  on net cash liability, and a late fee of Rs 50 a day \(Rs 20 for a nil return\), capped at Rs) Tj ET
+BT /F3 8.5 Tf 48 435.0 Td (  10,000. | C) Tj ET
+BT /F3 8.5 Tf 48 423.0 Td (BR-12 | Apply in this order: invoice validity, tax, 2B matching, blocked list, 180-day) Tj ET
+BT /F3 8.5 Tf 48 411.0 Td (  reversal, proportionate reversal, set-off. | All) Tj ET
+BT /F2 12.5 Tf 48 387.0 Td (6. Module ownership) Tj ET
+BT /F3 8.5 Tf 48 359.0 Td (Module | Contents | Owner) Tj ET
+BT /F3 8.5 Tf 48 347.0 Td (------------------------------------------------------------------------------------------) Tj ET
+BT /F3 8.5 Tf 48 335.0 Td (`gst/sales/` | Masters, tax, numbering, IRN, notes, outward register, e-way bill | Ashle Ann) Tj ET
+BT /F3 8.5 Tf 48 323.0 Td (  Joseph \(A\)) Tj ET
+BT /F3 8.5 Tf 48 311.0 Td (`gst/purchases/` | Suppliers, purchase register, RCM, matching, held lines, reconciliation) Tj ET
+BT /F3 8.5 Tf 48 299.0 Td (  report | Athul Paul Benny \(B\)) Tj ET
+BT /F3 8.5 Tf 48 287.0 Td (`gst/fileio/` | Command and CSV/JSON data file reading | Athul Paul Benny \(B\)) Tj ET
+BT /F3 8.5 Tf 48 275.0 Td (`gst/itc/` | Eligibility totals, reversals, set-off, interest, late fee, liability &) Tj ET
+BT /F3 8.5 Tf 48 263.0 Td (  variance summaries | Aron Mathew \(C\)) Tj ET
+BT /F3 8.5 Tf 48 251.0 Td (`gst/domain/`, `gst/pipeline.py`, `gst/main.py` | Shared data classes, CLI, and BR-12) Tj ET
+BT /F3 8.5 Tf 48 239.0 Td (  processing pipeline | All) Tj ET
+BT /F2 12.5 Tf 48 215.0 Td (7. Assumptions and open questions) Tj ET
+BT /F3 8.5 Tf 48 187.0 Td (Question | Assumption | Answer from support) Tj ET
+BT /F3 8.5 Tf 48 175.0 Td (------------------------------------------------------------------------------------------) Tj ET
+BT /F3 8.5 Tf 48 163.0 Td (Is the 24-hour IRN limit counted from a time or a date? | From the invoice time; exactly 24) Tj ET
+BT /F3 8.5 Tf 48 151.0 Td (  hours is valid |) Tj ET
+BT /F3 8.5 Tf 48 139.0 Td (Goods billed to a Karnataka customer but delivered to Tamil Nadu: which state applies? |) Tj ET
+BT /F3 8.5 Tf 48 127.0 Td (  Delivery state, so IGST |) Tj ET
+BT /F3 8.5 Tf 48 115.0 Td (Can an invoice without an IRN be cancelled? | Yes, within 24 hours of the invoice time |) Tj ET
+BT /F3 8.5 Tf 48 103.0 Td (Do credit and debit notes need their own IRN? | Not in our system |) Tj ET
+BT /F3 8.5 Tf 48 91.0 Td (Are leading zeros stripped from the whole number or each number in it? | Each number; the) Tj ET
+BT /F3 8.5 Tf 48 79.0 Td (  prefix is kept, so INV-0012 matches inv-12 but not 0012 |) Tj ET
+BT /F3 8.5 Tf 48 67.0 Td (Are 2B and purchase files per invoice or per tax-rate line? | Add up by supplier, number and) Tj ET
+BT /F1 8 Tf 48 26 Td (AI-071-PS-024 Design Document - Page 4 of 5) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 14 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 739 >>
+stream
+BT /F3 8.5 Tf 48 795.0 Td (  date before matching |) Tj ET
+BT /F3 8.5 Tf 48 783.0 Td (Which amount is claimed for a match within Rs 1? | The lower one |) Tj ET
+BT /F3 8.5 Tf 48 771.0 Td (When does reversal interest start? | Last day of the period in which ITC was claimed |) Tj ET
+BT /F3 8.5 Tf 48 759.0 Td (Do RCM purchases follow 2B matching and the 180-day rule? | No |) Tj ET
+BT /F3 8.5 Tf 48 747.0 Td (Does exempt turnover include 0% items, and how are common inputs marked? | Yes; a) Tj ET
+BT /F3 8.5 Tf 48 735.0 Td (  common_input flag on the purchase |) Tj ET
+BT /F3 8.5 Tf 48 723.0 Td (How are interest and late fee rounded? | Two decimals, half-up |) Tj ET
+BT /F1 8 Tf 48 26 Td (AI-071-PS-024 Design Document - Page 5 of 5) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 14 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 12 0 R >>
+endobj
+14 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R] /Count 5 >>
+endobj
+15 0 obj
+<< /Type /Catalog /Pages 14 0 R >>
+endobj
+xref
+0 16
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000000222 00000 n 
+0000003978 00000 n 
+0000004125 00000 n 
+0000007339 00000 n 
+0000007486 00000 n 
+0000010781 00000 n 
+0000010928 00000 n 
+0000016815 00000 n 
+0000016964 00000 n 
+0000017755 00000 n 
+0000017904 00000 n 
+0000017988 00000 n 
+trailer
+<< /Size 16 /Root 15 0 R >>
+startxref
+18039
+%%EOF
